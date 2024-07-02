@@ -73,5 +73,14 @@ Then you have 2 options: First one is easy and include a small portion of risk o
   The second problem is PROTEK 506 normally works on RS-232 levels which is about +/-15v but our MB-C041 (BC417) works on 3.3v logic levels which is not OK for HC-05. This issue can be solved with two ways:
 
   1) Use MAX232 to reduce logic levels to 5V then use a level shifter with BSS138 to convert 5V logic to 3.3V. For prototype i chosed this way.
-  2) Use MAX3232 (Notice extra "3") to reduce RS-232 levels directly to 
+  2) Use MAX3232 (Notice extra "3") to reduce RS-232 levels directly to 3.3V.
+
+Both methods will work fine, since i needed quick prototype i chosed first method.
+Removed MAX232 from an old satellite reciever with it passive components, (Remember, i said cheap b@stard.) added 2 regulators which are 5 and 3.3 volts, wired up MB-C041 and level shifter and cobbled up this concoction to a perfboard:
+![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/a9411b8b-9c41-4d56-8f63-758efb285d94)
+
+I even go further and dwaw a schematic in KiCAD:
+![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/8285b1e8-a4a3-4643-85f2-4b575f56fc31)
+
+
    
