@@ -23,3 +23,18 @@ You are here because most likely you purchased this multimeter and already know 
 * **Signal out 2048Hz, 4096Hz, 8192Hz Square wave**
 * Power 9V battery (I strongly recommend 3.7v Li-ion battery with boost converter)
 * Retail Price in 2002 169$ 
+
+There are some videos on YouTube about this multimeter, go check them to get an idea.
+
+Lets get some technical details about that RS-232 port before doing anything.
+In operation manual there is a section about how to interface multimeter serial port with PC.
+![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/588cd54e-5ed9-49eb-8d25-1fef45f2001f)
+We are interested about cable pin connection and communication Spec.
+
+* **Baud Rate: 1200 bps**
+* Data Bit: 7
+* Stop Bit: 2
+* Parity: None
+
+1200 bps baud rate is very slow on today standarts which is a problem for us because most of wireless or bluetooh serial chips are way faster than 1200 bps, most of them support 9600bps minimum. In my design route i wondered about a MCU to get serial data, read it and transmit data via wireless or bluetooth but this may cause unwanted delays on measurement, power consumption and software is not my strong suit either. That MCU idea was a dead end. https://github.com/olegv142/esp32-bt-serial/issues/4
+While i was browsing serial to bluetooth converters i decided to look up their main chipset to see if some of them support lower baud rates. 
