@@ -37,4 +37,8 @@ We are interested about cable pin connection and communication Spec.
 * Parity: None
 
 1200 bps baud rate is very slow on today standarts which is a problem for us because most of wireless or bluetooh serial chips are way faster than 1200 bps, most of them support 9600bps minimum. In my design route i wondered about a MCU to get serial data, read it and transmit data via wireless or bluetooth but this may cause unwanted delays on measurement, power consumption and software is not my strong suit either. That MCU idea was a dead end. https://github.com/olegv142/esp32-bt-serial/issues/4
-While i was browsing serial to bluetooth converters i decided to look up their main chipset to see if some of them support lower baud rates. 
+
+While i was browsing serial to bluetooth converters i decided to look up their main chipset to see if some of them support lower baud rates. CSR-BC417 seemed very promising and it is widely available as you might already know as HC-05.
+
+Since i am a cheap b@stard i looked up my personal scrapyard to find anything usable for testing. Years ago "before GPS recievers are embedded in our phones" i used to have a Royaltek Bluetooth 2100 external bluetooh for iGO navigation for my nokia 6630. On that device scrap motherboard i found MB-C041 bluetooth module and desoldered it from main PCB. Tested module on 9600 default baud with putty and it worked fine.
+
