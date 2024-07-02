@@ -40,7 +40,11 @@ We are interested about cable pin connection and communication Spec.
 
 While i was browsing serial to bluetooth converters i decided to look up their main chipset to see if some of them support lower baud rates. CSR-BC417 seemed very promising and it is widely available as you might already know as HC-05.
 
-Since i am a cheap b@stard i looked up my personal scrapyard to find anything usable for testing. Years ago "before GPS recievers are embedded in our phones" i used to have a Royaltek Bluetooth 2100 external bluetooh for iGO navigation for my nokia 6630. On that device scrap motherboard i found MB-C041 bluetooth module and desoldered it from main PCB. Tested module on 9600 default baud with putty and it worked fine but there are two problems first one is MB-C041 parameters cannot be configured like HC-05 so i looked after changing device firmware and found out that firmware parameters can be altered via CSR's "Blue Suite" program. Interfacing  MB-C041 with PC wasn't easy but amazingly some talanted people wrote a software library for it. https://github.com/lorf/csr-spi-ftdi I will not get into details in here but there are also some videos on YouTube about this firmware topic. To briefly summarize it you have to do below steps to connect MB-C041(or BC417 whatever):
+BC417 Datasheet UART Interface Settings:
+![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/888ae374-546e-4eb7-9eec-5a20abd66518)
+
+
+Since i am a cheap b@stard i looked up my personal scrapyard to find anything usable for testing and prototype. Years ago "before GPS recievers are embedded in our phones" i used to have a Royaltek Bluetooth 2100 external bluetooh for iGO navigation for my nokia 6630. On that device scrap motherboard i found MB-C041 bluetooth module and desoldered it from main PCB. Tested module on 9600 default baud with putty and it worked fine but there are two problems first one is MB-C041 parameters cannot be configured like HC-05 so i looked after changing device firmware and found out that firmware parameters can be altered via CSR's "Blue Suite" program. Interfacing  MB-C041 with PC wasn't easy but amazingly some talanted people wrote a software library for it. https://github.com/lorf/csr-spi-ftdi I will not get into details in here but there are also some videos on YouTube about this firmware topic. To briefly summarize it you have to do below steps to connect MB-C041(or BC417 whatever):
 
 * Grab a FTDI FT232R USB to UART converter chip (I used BOB-00718 from sparkfun)
 * Use above library with Zadig
@@ -60,4 +64,14 @@ Then you have 2 options: First one is easy and include a small portion of risk o
 1) Use my ready to flash fimware //ADD FIRMWARE FILE// which already have correct parameters for PROTEK 506. I don't have any responsibility if you brick your module:rage1:
    
 2) Use "PSTool" (Bluecore Persistent Store) to edit following firmware parameters:
+   * Find "PSKEY_UART_BAUD_RATE (0x204)" in PSTool List
+   * Change Value to "0x0005" hex or "5" dec.
+     ////ADD SCREENSHOT
+   * Save and remove SPI pins
+
+
+  The second problem is PROTEK 506 normally works on RS-232 levels which is about +/-15v but our MB-C041 (BC417) works on 3.3v logic levels which is not OK for HC-05. This issue can be solved with two ways:
+
+  1) Use MAX232 to reduce logic levels to 5V then use a level shifter with BSS138 to convert 5V logic to 3.3V. For prototype i chosed this way.
+  2) Use MAX3232 (Notice extra "3") to reduce RS-232 levels directly to 
    
