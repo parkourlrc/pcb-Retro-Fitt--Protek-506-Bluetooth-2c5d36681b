@@ -43,4 +43,5 @@ While i was browsing serial to bluetooth converters i decided to look up their m
 Since i am a cheap b@stard i looked up my personal scrapyard to find anything usable for testing. Years ago "before GPS recievers are embedded in our phones" i used to have a Royaltek Bluetooth 2100 external bluetooh for iGO navigation for my nokia 6630. On that device scrap motherboard i found MB-C041 bluetooth module and desoldered it from main PCB. Tested module on 9600 default baud with putty and it worked fine but there are two problems first one is MB-C041 parameters cannot be configured like HC-05 so i looked after changing device firmware and found out that firmware parameters can be altered via CSR's "Blue Suite" program. Interfacing  MB-C041 with PC wasn't easy but amazingly some talanted people wrote a software library for it. https://github.com/lorf/csr-spi-ftdi I will not get into details in here but there are also some videos on YouTube about this firmware topic. To briefly summarize it you have to do below steps to connect MB-C041(or BC417 whatever):
 
 * Grab FTDI FT232R USB to UART converter chip (I used BOB-00718 from sparkfun)
-
+* Use above library with Zadig
+* Connect SPI_CS# ,SPI_CLK, SPI_MOSI,SPI_MISO, GND and 3.3V to module.(Library have a schematic 
