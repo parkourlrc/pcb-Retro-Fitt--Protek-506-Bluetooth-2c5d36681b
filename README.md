@@ -45,13 +45,19 @@ Since i am a cheap b@stard i looked up my personal scrapyard to find anything us
 * Grab a FTDI FT232R USB to UART converter chip (I used BOB-00718 from sparkfun)
 * Use above library with Zadig
 * Connect SPI_CS# ,SPI_CLK, SPI_MOSI,SPI_MISO, GND and 3.3V to module.(Library readme have connection diagram)
+
+  
 * Check connectivity via -BlueFlashCmd.exe identify- it should look like this:
   ![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/a68d83d8-4975-40b7-aa4c-6479c0377ba2)
+
+  
 * Make backup of existing firmware via "BlueFlash" before doing ANYTHING:
   ![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/96498326-6da2-47f7-bab7-8f531f9b33e8)
 
 
-Then you have 2 options:
+Then you have 2 options: First one is easy and include a small portion of risk of course:
 
-1) Use my ready to flash fimware //ADD FIRMWARE FILE// which already have correct parameters for PROTEK 506. I don't have any responsibility if you brick your module.
-2) 
+1) Use my ready to flash fimware //ADD FIRMWARE FILE// which already have correct parameters for PROTEK 506. I don't have any responsibility if you brick your module:rage1:
+   
+2) Use "PSTool" (Bluecore Persistent Store) to edit following firmware parameters:
+   
