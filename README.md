@@ -42,6 +42,16 @@ While i was browsing serial to bluetooth converters i decided to look up their m
 
 Since i am a cheap b@stard i looked up my personal scrapyard to find anything usable for testing. Years ago "before GPS recievers are embedded in our phones" i used to have a Royaltek Bluetooth 2100 external bluetooh for iGO navigation for my nokia 6630. On that device scrap motherboard i found MB-C041 bluetooth module and desoldered it from main PCB. Tested module on 9600 default baud with putty and it worked fine but there are two problems first one is MB-C041 parameters cannot be configured like HC-05 so i looked after changing device firmware and found out that firmware parameters can be altered via CSR's "Blue Suite" program. Interfacing  MB-C041 with PC wasn't easy but amazingly some talanted people wrote a software library for it. https://github.com/lorf/csr-spi-ftdi I will not get into details in here but there are also some videos on YouTube about this firmware topic. To briefly summarize it you have to do below steps to connect MB-C041(or BC417 whatever):
 
-* Grab FTDI FT232R USB to UART converter chip (I used BOB-00718 from sparkfun)
+* Grab a FTDI FT232R USB to UART converter chip (I used BOB-00718 from sparkfun)
 * Use above library with Zadig
-* Connect SPI_CS# ,SPI_CLK, SPI_MOSI,SPI_MISO, GND and 3.3V to module.(Library have a schematic 
+* Connect SPI_CS# ,SPI_CLK, SPI_MOSI,SPI_MISO, GND and 3.3V to module.(Library readme have connection diagram)
+* Check connectivity via -BlueFlashCmd.exe identify- it should look like this:
+  ![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/a68d83d8-4975-40b7-aa4c-6479c0377ba2)
+* Make backup of existing firmware via "BlueFlash" before doing ANYTHING:
+  ![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/96498326-6da2-47f7-bab7-8f531f9b33e8)
+
+
+Then you have 2 options:
+
+1) Use my ready to flash fimware //ADD FIRMWARE FILE// which already have correct parameters for PROTEK 506. I don't have any responsibility if you brick your module.
+2) 
