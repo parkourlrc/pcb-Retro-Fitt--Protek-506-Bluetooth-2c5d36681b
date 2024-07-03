@@ -102,7 +102,7 @@ I even go further and dwaw a schematic in KiCAD:
 
 For initiating serial connection DTR must be HIGH, RTS must be LOW. If you look up [Sigrok Multimeter IC's](https://sigrok.org/wiki/Multimeter_ICs) `Metex 14-byte ASCII` section you can clearly see that statement: `The serial port settings can vary from device to device, e.g. 600/1200 baud, 7n2, RTS low, DTR high.` Protek 506 have Samsung [KS57C2016](/Docs/PROTEK_506_MCU_KS57C2016.pdf) MCU. There are similiar multimeters such as `Voltcraft VC506`, `Metex M3610D`, `RadioShack 22-168` etc. with same MCU so i believe this design can be suitable with such multimeters. But keep in mind that this schematic is valid for `PD506(MAIN) VER.02` revision, i have seen different [schematics](/Docs/PROTEK_506_DMM_SCH_R2.pdf) and diffirent PCB revisions online so before connecting this module to your multimeter be advised and measure pinouts.
 
-I'm a person who like to modify devices but keep it original as possible while modding it so i didn't want to bypass photocouplers and make a direct connection with multimeters MCU.(Pin 48 and Pin 49 IIRC) This approach is dangerous for MCU if something went wrong on bluetooth module side. You can still find MCU even if it is an obsolete part but i think that compiled MCU software is unobtanium at this point. If you know how to make a backup/dump of that MCU software please let me know. 
+I'm a person who like to modify devices but keep it original as possible while modding it so i didn't want to bypass photocouplers and make a direct connection with multimeters MCU.(Pin 48 and Pin 49 IIRC) This approach is dangerous for MCU if something went wrong on bluetooth module side. You can still find MCU chip even if it is an obsolete part but i think that compiled MCU software is unobtanium at this point. If you know how to make a backup/dump of that MCU software please let me know. BTW you can still use RS-232 cable connection with this mod so no loss of function.
 
 Here is connection points on multimeter pcb:
 
@@ -112,6 +112,7 @@ Yellow (RX) Cyan (TX), Black and Gray (GND), Blue (+9V), Red (+5V)
 
 
 ## Software:
+## Vendor Software
 Original Software for PROTEK 506 can be found on this 2006 web archive links:
 
 [Windows](https://web.archive.org/web/20060623022315/http://www.protektest.com:80/Software/506_win.zip)
@@ -123,8 +124,9 @@ Also there is a diskette image from 2022:
 [Diskette Image](https://archive.org/details/protek-506-rs232c-driver-diskette)
 
 PC software is designed for MS-DOS  5.0 or Higher, Windows 3.1 or Higher, Windows 95. To work with modern operating systems such as Win11 you should use [wineevdm.](https://github.com/otya128/winevdm) I used 0.9.0 version installer and `DMM506.EXE` works flawlessly.
-Software is good for data logging, data plotting and realtime (min 0.5 sec sample-time) monitoring and such. However, in port setup user can only select COM1,2,3 or 4 if your bluetooth module assigned your port different than 1,2,3 or 4 you have to manually change COM port number in device manager to a free port. I wish software has a drop down menu for available COM port list but **who am i to disagree** :)
+Software is good for data logging, data plotting and realtime (min 0.5 sec sample-time) monitoring and such. However, in port setup user can only select COM1,2,3 or 4 if your bluetooth module assigned your port different than 1,2,3 or 4 you have to manually change COM port number in device manager to a free port. I wish software has a drop down menu for available COM port list but **who am i to disagree** :) There are no versions for Linux as i am aware of. 
 
+## 3rd Party Software
 
 https://www.ts-software-jp.net/products/tsdmmview.html
 
