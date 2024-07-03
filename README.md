@@ -2,7 +2,7 @@
 
 ## Motivation:
 
-While i was browsing internet flea markets, stumbled upon a PROTEK 506 Multimeter which was reasonable price, purchased and repaired it. While repairing and using it i decided to design a wireless(bluetooh) interface for onboard RS232 port.
+While i was browsing internet flea markets, stumbled upon a PROTEK 506 Multimeter which was reasonable price, purchased and repaired it. While repairing and using it i decided to design a wireless (bluetooh) interface for onboard RS232 port.
 It belongs to 90's according to IC's on mainboard. But it is still a good multimeter with unique diode function and PC connection. 
 
 You are here because most likely you purchased this multimeter and already know that specs and functions but anyway here are some general specifications:
@@ -26,6 +26,13 @@ You are here because most likely you purchased this multimeter and already know 
 
 There are some videos on YouTube about this multimeter, go check them to get an idea.
 
+PC connection with RS-232 cable works fine and provides "some" galvanic isolation with optocouplers but i didn't want anything connected to PC gound and cable connection is messy in my workbench. 
+Also most of modern PC and laptop models no longer have RS-232 ports.
+
+![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/3fa4ea29-4e53-43b4-911c-784b87ff6750)
+
+
+
 ## Reverse Engineering and Story Time:
 
 Lets get some technical details about that RS-232 port before doing anything.
@@ -39,6 +46,7 @@ We are interested about cable pin connection and communication Spec.
 * Parity: None
 
 1200 bps baud rate is very slow on today standarts which is a problem for us because most of wireless or bluetooh serial chips are way faster than 1200 bps, most of them support 9600bps minimum. In my design route i wondered about a MCU to get serial data, read it and transmit data via wireless or bluetooth but this may cause unwanted delays on measurement, power consumption and software is not my strong suit either. That MCU idea was a dead end. https://github.com/olegv142/esp32-bt-serial/issues/4
+
 
 While i was browsing serial to bluetooth converters i decided to look up their main chipset to see if some of them support lower baud rates. CSR-BC417 seemed very promising and it is widely available as you might already know as HC-05.
 
@@ -84,7 +92,7 @@ Removed MAX232 from an old satellite reciever with it passive components, (Remem
 I even go further and dwaw a schematic in KiCAD:
 ![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/8285b1e8-a4a3-4643-85f2-4b575f56fc31)
 
-For initiating serial connection DTR must be HIGH, RTS must be LOW. If you look up Sigrok Multimeter IC's https://sigrok.org/wiki/Multimeter_ICs "Metex 14-byte ASCII" section you can clearly see that statement: "The serial port settings can vary from device to device, e.g. 600/1200 baud, 7n2, RTS low, DTR high." Protek 506 have Samsung KS57C2016 MCU. There are similiar multimeters such as Metex M3610D with same MCU so i believe this design can be suitable with such multimeters.
+For initiating serial connection DTR must be HIGH, RTS must be LOW. If you look up Sigrok Multimeter IC's https://sigrok.org/wiki/Multimeter_ICs "Metex 14-byte ASCII" section you can clearly see that statement: "The serial port settings can vary from device to device, e.g. 600/1200 baud, 7n2, RTS low, DTR high." Protek 506 have Samsung KS57C2016 MCU. There are similiar multimeters such as Metex M3610D with same MCU so i believe this design can be suitable with such multimeters. But keep in mind that this schematic is valid for "PD506(MAIN) VER.02" revision, i have seen different service manuals and diffirent PCB revisions online.
 
 ## Results:
 
