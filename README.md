@@ -38,7 +38,7 @@ So i decided to make it wireless...
 ## Reverse Engineering and Prototyping:
 
 Lets get some technical details about that RS-232 port before doing anything.
-In operation manual there is a section about how to interface multimeter serial port with PC.
+In [operating manual](/Docs/Protek-506_Operating_Manual(OCR).pdf) there is a section about how to interface multimeter serial port with PC.
 
 <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/588cd54e-5ed9-49eb-8d25-1fef45f2001f" width=50% height=50%>
 
@@ -49,37 +49,38 @@ We are interested about cable pin connection and communication Spec.
 * Stop Bit: 2
 * Parity: None
 
-1200 bps baud rate is very slow on today standarts which is a problem for us because most of wireless or bluetooh serial chips are way faster than 1200 bps, most of them support 9600bps minimum. In my design route i wondered about a MCU to get serial data, read it and transmit data via wireless or bluetooth but this may cause unwanted delays on measurement, power consumption and software is not my strong suit either. That MCU idea was a dead end. [Issue](https://github.com/olegv142/esp32-bt-serial/issues/4)
+1200 bps baud rate is very slow on today standarts which is a problem for us because most of wireless or bluetooh serial chips are way faster than 1200 bps, most of them support 9600bps at minimum. In my design route i wondered about a MCU to get serial data, read it and transmit data via wireless or bluetooth but this may cause unwanted delays on measurement, power consumption and software is not my strong suit either. That MCU idea was a dead end. [Issue](https://github.com/olegv142/esp32-bt-serial/issues/4)
 
 
-While i was browsing serial to bluetooth converters i decided to look up their main chipset to see if some of them support lower baud rates. CSR-BC417 seemed very promising and it is widely available as you might already know as HC-05.
+While i was browsing serial to bluetooth converters i decided to look up their main chipset to see if some of them support lower baud rates. [CSR-BC417](/Docs/CSR-BC417.pdf) seemed very promising and it is widely available as you might already know as HC-05.
 
 BC417 Datasheet UART Interface Settings:
-![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/888ae374-546e-4eb7-9eec-5a20abd66518)
+
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/888ae374-546e-4eb7-9eec-5a20abd66518" width=50% height=50%>
 
 
-Since i am a cheap b@stard i looked up my personal scrapyard to find anything usable for testing and prototype. Years ago "before GPS recievers are embedded in our phones" i used to have a Royaltek Bluetooth 2100 external bluetooh for iGO navigation for my nokia 6630. On that device scrap motherboard i found MB-C041 bluetooth module and desoldered it from main PCB. Tested module on 9600 default baud with putty and it worked fine but there are two problems first one is MB-C041 parameters cannot be configured like HC-05 so i looked after changing device firmware and found out that firmware parameters can be altered via CSR's "Blue Suite" program. Interfacing  MB-C041 with PC wasn't easy but amazingly some talanted people wrote a software library for it. https://github.com/lorf/csr-spi-ftdi I will not get into details in here but there are also some videos on YouTube about this firmware topic. To briefly summarize it you have to do below steps to connect MB-C041(or BC417 whatever):
+Since i am a cheap b@stard i looked up my personal scrapyard to find anything usable for testing and prototype. Years ago "before GPS recievers are embedded in our phones" i used to have a Royaltek Bluetooth 2100 external bluetooh for iGO navigation for my nokia 6630. On that device scrap motherboard i found [MB-C041](/Docs/HK_MB-C041.pdf) bluetooth module and desoldered it from main PCB. Tested module on 9600 default baud with putty and it worked fine but there are two problems;
+
+First one is MB-C041 parameters cannot be configured like HC-05 so i looked after changing device firmware and found out that firmware parameters can be altered via CSR's `Blue Suite` program. Interfacing  MB-C041 with PC wasn't easy but amazingly some talanted people wrote a software library for it. [CSR-SPI-FTDI](https://github.com/lorf/csr-spi-ftdi) I will not get into details in here but there are also some videos on YouTube about this firmware topic. To briefly summarize it you have to do below steps to connect MB-C041(or BC417 based module):
 
 * Grab a FTDI FT232R USB to UART converter chip (I used BOB-00718 from sparkfun)
 * Use above library with Zadig
 * Connect SPI_CS# ,SPI_CLK, SPI_MOSI,SPI_MISO, GND and 3.3V to module.(Library readme have connection diagram)
-
   
 * Check connectivity via -BlueFlashCmd.exe identify- it should look like this:
-  ![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/a68d83d8-4975-40b7-aa4c-6479c0377ba2)
+ <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/a68d83d8-4975-40b7-aa4c-6479c0377ba2" width=50% height=50%>
 
-  
 * Make backup of existing firmware via "BlueFlash" before doing ANYTHING:
-  ![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/96498326-6da2-47f7-bab7-8f531f9b33e8)
+  <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/96498326-6da2-47f7-bab7-8f531f9b33e8" width=50% height=50%>
 
 
-Then you have 2 options: First one is easy and include a small portion of risk of course:
+Then you have 2 options: First one is easy, both are include small portion of risk of course:
 
-1) Use my ready to flash fimware //ADD FIRMWARE FILE// which already have correct parameters for PROTEK 506. I don't have any responsibility if you brick your module :rage1:
+1) Use my ready to flash fimware //ADD FIRMWARE FILE// which already have correct parameters for PROTEK 506 but I don't have any responsibility if you brick your module :rage1:
    
-2) Use "PSTool" (Bluecore Persistent Store) to edit following firmware parameters:
-   * Find "PSKEY_UART_BAUD_RATE (0x204)" in PSTool List
-   * Change Value to "0x0005" hex or "5" dec.
+2) Use `PSTool` (Bluecore Persistent Store) to edit following firmware parameters:
+   * Find `PSKEY_UART_BAUD_RATE (0x204)` in PSTool List
+   * Change Value to `0x0005` hex or `5` dec.
      ////ADD SCREENSHOT
    * Save and remove SPI pins
 
@@ -90,11 +91,14 @@ Then you have 2 options: First one is easy and include a small portion of risk o
   2) Use MAX3232 (Notice extra "3") to reduce RS-232 levels directly to 3.3V.
 
 Both methods will work fine, since i needed quick prototype i chosed first method.
+
 Removed MAX232 from an old satellite reciever with it passive components, (Remember, i said cheap b@stard.) added 2 regulators which are 5 and 3.3 volts, wired up MB-C041 and level shifter and cobbled up this concoction to a perfboard:
-![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/a9411b8b-9c41-4d56-8f63-758efb285d94)
+
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/a9411b8b-9c41-4d56-8f63-758efb285d94" width=50% height=50%>
 
 I even go further and dwaw a schematic in KiCAD:
-![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/8285b1e8-a4a3-4643-85f2-4b575f56fc31)
+
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/8285b1e8-a4a3-4643-85f2-4b575f56fc31" width=50% height=50%>
 
 For initiating serial connection DTR must be HIGH, RTS must be LOW. If you look up [Sigrok Multimeter IC's](https://sigrok.org/wiki/Multimeter_ICs) `Metex 14-byte ASCII` section you can clearly see that statement: `The serial port settings can vary from device to device, e.g. 600/1200 baud, 7n2, RTS low, DTR high.` Protek 506 have Samsung KS57C2016 MCU. There are similiar multimeters such as `Voltcraft VC506`, `Metex M3610D`, `RadioShack 22-168` etc. with same MCU so i believe this design can be suitable with such multimeters. But keep in mind that this schematic is valid for `PD506(MAIN) VER.02` revision, i have seen different service manuals and diffirent PCB revisions online so before connecting this module to your multimeter be advised and measure pinouts.
 
@@ -104,7 +108,7 @@ Here is connection points on multimeter pcb:
 
 Yellow (RX) Cyan (TX), Black and Gray (GND), Blue (+9V), Red (+5V) 
 
-![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/8e7017f7-db35-4fad-b891-dd3c6f362c35)
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/8e7017f7-db35-4fad-b891-dd3c6f362c35" width=50% height=50%>
 
 
 ## Software:
