@@ -9,7 +9,7 @@ You are here because most likely you purchased this multimeter and already know 
 
 * Number of digits 3¾
 * **Number of counts 4000**
-* True RMS AC, AC & DC
+* [True RMS](/Docs/PROTEK_506_TRUE_RMS_AD737.pdf) AC, AC & DC
 * DC Voltage Ranges 400mV to 1000V
 * AC Voltage Ranges 400mV to 750V
 * Resistance Ranges 400 ohm to 40 Mohm
@@ -100,9 +100,9 @@ I even go further and dwaw a schematic in KiCAD:
 
 <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/8285b1e8-a4a3-4643-85f2-4b575f56fc31" width=50% height=50%>
 
-For initiating serial connection DTR must be HIGH, RTS must be LOW. If you look up [Sigrok Multimeter IC's](https://sigrok.org/wiki/Multimeter_ICs) `Metex 14-byte ASCII` section you can clearly see that statement: `The serial port settings can vary from device to device, e.g. 600/1200 baud, 7n2, RTS low, DTR high.` Protek 506 have Samsung KS57C2016 MCU. There are similiar multimeters such as `Voltcraft VC506`, `Metex M3610D`, `RadioShack 22-168` etc. with same MCU so i believe this design can be suitable with such multimeters. But keep in mind that this schematic is valid for `PD506(MAIN) VER.02` revision, i have seen different service manuals and diffirent PCB revisions online so before connecting this module to your multimeter be advised and measure pinouts.
+For initiating serial connection DTR must be HIGH, RTS must be LOW. If you look up [Sigrok Multimeter IC's](https://sigrok.org/wiki/Multimeter_ICs) `Metex 14-byte ASCII` section you can clearly see that statement: `The serial port settings can vary from device to device, e.g. 600/1200 baud, 7n2, RTS low, DTR high.` Protek 506 have Samsung [KS57C2016](/Docs/PROTEK_506_MCU_KS57C2016.pdf) MCU. There are similiar multimeters such as `Voltcraft VC506`, `Metex M3610D`, `RadioShack 22-168` etc. with same MCU so i believe this design can be suitable with such multimeters. But keep in mind that this schematic is valid for `PD506(MAIN) VER.02` revision, i have seen different [schematics](/Docs/PROTEK_506_DMM_SCH_R2.pdf) and diffirent PCB revisions online so before connecting this module to your multimeter be advised and measure pinouts.
 
-I'm a person who like to modify devices but keep it original as possible while modding it so i didn't want to bypass photocouplers and make a direct connection with multimeters MCU.(Pin 48 and Pin 49 IIRC) This approach is dangerous for MCU if something went wrong on bluetooth module side. You can still find MCU even if it is an obsolete part but i think that compiled MCU software is unobtanium at this point. If you know how to make a backup of that MCU software please let me know. 
+I'm a person who like to modify devices but keep it original as possible while modding it so i didn't want to bypass photocouplers and make a direct connection with multimeters MCU.(Pin 48 and Pin 49 IIRC) This approach is dangerous for MCU if something went wrong on bluetooth module side. You can still find MCU even if it is an obsolete part but i think that compiled MCU software is unobtanium at this point. If you know how to make a backup/dump of that MCU software please let me know. 
 
 Here is connection points on multimeter pcb:
 
