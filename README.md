@@ -29,9 +29,10 @@ There are some videos on YouTube about this multimeter, go check them to get an 
 PC connection with RS-232 cable works fine and provides "some" galvanic isolation with two photocouplers (PC817) but i didn't want anything connected to PC ground and cable connections already messy in my workbench. 
 Also most of modern PC and laptop models no longer have RS-232 ports.
 
-![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/3fa4ea29-4e53-43b4-911c-784b87ff6750)
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/3fa4ea29-4e53-43b4-911c-784b87ff6750" width=50% height=50%>
 
 So i decided to make it wireless...
+
 
 
 ## Reverse Engineering and Story Time:
@@ -93,19 +94,32 @@ Removed MAX232 from an old satellite reciever with it passive components, (Remem
 I even go further and dwaw a schematic in KiCAD:
 ![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/8285b1e8-a4a3-4643-85f2-4b575f56fc31)
 
-For initiating serial connection DTR must be HIGH, RTS must be LOW. If you look up Sigrok Multimeter IC's https://sigrok.org/wiki/Multimeter_ICs "Metex 14-byte ASCII" section you can clearly see that statement: "The serial port settings can vary from device to device, e.g. 600/1200 baud, 7n2, RTS low, DTR high." Protek 506 have Samsung KS57C2016 MCU. There are similiar multimeters such as Metex M3610D with same MCU so i believe this design can be suitable with such multimeters. But keep in mind that this schematic is valid for "PD506(MAIN) VER.02" revision, i have seen different service manuals and diffirent PCB revisions online.
+For initiating serial connection DTR must be HIGH, RTS must be LOW. If you look up [Sigrok Multimeter IC's](https://sigrok.org/wiki/Multimeter_ICs) `Metex 14-byte ASCII` section you can clearly see that statement: `The serial port settings can vary from device to device, e.g. 600/1200 baud, 7n2, RTS low, DTR high.` Protek 506 have Samsung KS57C2016 MCU. There are similiar multimeters such as Metex M3610D, RadioShack 22-168 etc. with same MCU so i believe this design can be suitable with such multimeters. But keep in mind that this schematic is valid for `PD506(MAIN) VER.02` revision, i have seen different service manuals and diffirent PCB revisions online so before connecting this module to your multimeter be advised and measure pinouts.
+
+I'm a person who like to modify devices but keep it original as possible while modding it so i didn't want to bypass photocouplers and make a direct connection with multimeters MCU.(Pin 48 and Pin 49 IIRC) This approach is dangerous for MCU if something went wrong on bluetooth module side. You can still find MCU even if it is an obsolete part but i think that compiled MCU software is unobtanium at this point. If you know how to make a backup of that MCU software please let me know.
 
 ## Software:
 Original Software can be found on this 2006 web archive links:
+
 https://web.archive.org/web/20060623022315/http://www.protektest.com:80/Software/506_win.zip
 https://web.archive.org/web/20060623022300/http://www.protektest.com:80/Software/506_dos.zip
+
 Also there is a diskette image from 2022:
+
 https://archive.org/details/protek-506-rs232c-driver-diskette
 
-Original PC software is designed for MS-DOS  5.0 or Higher, Windows 3.1 or Higher, Windows 95. To work with modern operating systems such as Win11 you should use "wineevdm".https://github.com/otya128/winevdm I used 0.9.0 version installer and "DMM506.EXE" works flawlessly.
+PC software is designed for MS-DOS  5.0 or Higher, Windows 3.1 or Higher, Windows 95. To work with modern operating systems such as Win11 you should use [wineevdm.](https://github.com/otya128/winevdm) I used 0.9.0 version installer and `DMM506.EXE` works flawlessly.
 Software is good for data logging, data plotting and realtime (min 0.5 sec sample-time) monitoring and such. However, in port setup user can only select COM1,2,3 or 4 if your bluetooth module assigned your port different than 1,2,3 or 4 you have to manually change COM port number in device manager to a free port. I wish software has a drop down menu for available COM port list but **who am i to disagree** 🙂
 
 
+https://www.ts-software-jp.net/products/tsdmmview.html
+
+https://sigrok.org/wiki/Device_cables#Metex_5-pin_RS232_cable
+
+https://sigrok.org/wiki/File:PeakTech_4380_software.jpg
+
+
 ## Results:
+
 
    
