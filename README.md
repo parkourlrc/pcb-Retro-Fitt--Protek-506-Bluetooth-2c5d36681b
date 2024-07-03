@@ -112,7 +112,7 @@ Yellow (RX) Cyan (TX), Black and Gray (GND), Blue (+9V), Red (+5V)
 
 
 ## Software:
-## Vendor Software
+### Vendor Software
 Original Software for PROTEK 506 can be found on this 2006 web archive links:
 
 [Windows](https://web.archive.org/web/20060623022315/http://www.protektest.com:80/Software/506_win.zip)
@@ -126,14 +126,22 @@ Also there is a diskette image from 2022:
 PC software is designed for MS-DOS  5.0 or Higher, Windows 3.1 or Higher, Windows 95. To work with modern operating systems such as Win11 you should use [wineevdm.](https://github.com/otya128/winevdm) I used 0.9.0 version installer and `DMM506.EXE` works flawlessly.
 Software is good for data logging, data plotting and realtime (min 0.5 sec sample-time) monitoring and such. However, in port setup user can only select COM1,2,3 or 4 if your bluetooth module assigned your port different than 1,2,3 or 4 you have to manually change COM port number in device manager to a free port. I wish software has a drop down menu for available COM port list but **who am i to disagree** :) There are no versions for Linux as i am aware of. 
 
-## 3rd Party Software
+### 3rd Party Software
 
-https://www.ts-software-jp.net/products/tsdmmview.html
+**Sigrok:**
+I didn't try but sigrok software may compatible with this multimeter.
 
-https://sigrok.org/wiki/Device_cables#Metex_5-pin_RS232_cable
+**TSDmmview:**
+According to [this](https://www.ts-software-jp.net/products/tsdmmview.html) link it should be compatible?
 
-https://sigrok.org/wiki/File:PeakTech_4380_software.jpg
+**RSMeter:**
+[This](https://sourceforge.net/projects/rsmeter/) seems a linux port of RadioShack/Metex 22-168A series multimeters.
 
+**RadioShack 22-168 Vendor software:**(ScopeView Version 1.03)
+[This](https://archive.org/details/radio-shack-software-for-digital-multimeter) software is much likely compatible with PROTEK 506. Same `version: 2446` signature. Most likely METEX Corp released both 506 and 22-168 software for it but this software seems to have less functions than 506 original software.
+
+**PeakTech 4380:**(ScopeView Version 1.06)
+[This](https://sigrok.org/wiki/File:PeakTech_4380_software.jpg) might work. [ScopeView Version 1.06](https://vetusware.com/download/ScopeView%201.06%201.06/?id=14461) Same `version: 2446` signature. Baud rate can be selected.
 
 ## Results:
 
