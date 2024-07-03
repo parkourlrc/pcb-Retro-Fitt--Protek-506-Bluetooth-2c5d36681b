@@ -1,4 +1,4 @@
-# Protek 506 Multimeter Serial to Bluetooth Interface For PC
+# Protek 506 Multimeter (Also Known as Voltcraft VC506) Serial to Bluetooth Interface For PC
 
 ## Motivation:
 
@@ -25,6 +25,8 @@ You are here because most likely you purchased this multimeter and already know 
 * Retail Price in 2002 169$ 
 
 There are some videos on YouTube about this multimeter, go check them to get an idea.
+
+## Reverse Engineering and Story Time:
 
 Lets get some technical details about that RS-232 port before doing anything.
 In operation manual there is a section about how to interface multimeter serial port with PC.
@@ -61,7 +63,7 @@ Since i am a cheap b@stard i looked up my personal scrapyard to find anything us
 
 Then you have 2 options: First one is easy and include a small portion of risk of course:
 
-1) Use my ready to flash fimware //ADD FIRMWARE FILE// which already have correct parameters for PROTEK 506. I don't have any responsibility if you brick your module:rage1:
+1) Use my ready to flash fimware //ADD FIRMWARE FILE// which already have correct parameters for PROTEK 506. I don't have any responsibility if you brick your module :rage1:
    
 2) Use "PSTool" (Bluecore Persistent Store) to edit following firmware parameters:
    * Find "PSKEY_UART_BAUD_RATE (0x204)" in PSTool List
@@ -82,5 +84,8 @@ Removed MAX232 from an old satellite reciever with it passive components, (Remem
 I even go further and dwaw a schematic in KiCAD:
 ![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/8285b1e8-a4a3-4643-85f2-4b575f56fc31)
 
+For initiating serial connection DTR must be HIGH, RTS must be LOW. If you look up Sigrok Multimeter IC's https://sigrok.org/wiki/Multimeter_ICs "Metex 14-byte ASCII" section you can clearly see that statement: "The serial port settings can vary from device to device, e.g. 600/1200 baud, 7n2, RTS low, DTR high." Protek 506 have Samsung KS57C2016 MCU. There are similiar multimeters such as Metex M3610D with same MCU so i believe this design can be suitable with such multimeters.
+
+## Results:
 
    
