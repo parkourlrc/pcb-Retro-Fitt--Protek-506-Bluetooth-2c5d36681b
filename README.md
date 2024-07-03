@@ -3,7 +3,7 @@
 ## Motivation:
 
 While i was browsing internet flea markets, stumbled upon a PROTEK 506 Multimeter which was reasonable price, purchased and repaired it. While repairing and using it i decided to design a wireless (bluetooh) interface for onboard RS232 port.
-It belongs to 90's according to IC's on mainboard. But it is still a good multimeter with unique diode function and PC connection. 
+It belongs to 90's according to IC's on DMM mainboard. But it is still a good multimeter with unique diode function and PC connection. 
 
 You are here because most likely you purchased this multimeter and already know that specs and functions but anyway here are some general specifications:
 
@@ -26,11 +26,12 @@ You are here because most likely you purchased this multimeter and already know 
 
 There are some videos on YouTube about this multimeter, go check them to get an idea.
 
-PC connection with RS-232 cable works fine and provides "some" galvanic isolation with optocouplers but i didn't want anything connected to PC gound and cable connection is messy in my workbench. 
+PC connection with RS-232 cable works fine and provides "some" galvanic isolation with two photocouplers (PC817) but i didn't want anything connected to PC ground and cable connections already messy in my workbench. 
 Also most of modern PC and laptop models no longer have RS-232 ports.
 
 ![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/3fa4ea29-4e53-43b4-911c-784b87ff6750)
 
+So i decided to make it wireless.
 
 
 ## Reverse Engineering and Story Time:
