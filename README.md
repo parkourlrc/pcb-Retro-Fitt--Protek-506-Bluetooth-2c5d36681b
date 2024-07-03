@@ -3,7 +3,7 @@
 ## Motivation:
 
 While i was browsing internet flea markets, stumbled upon a PROTEK 506 Multimeter which was reasonable price, purchased and repaired it. While repairing and using it i decided to design a wireless (bluetooh) interface for onboard RS232 port.
-It belongs to 90's according to IC's on DMM mainboard. But it is still a good multimeter with unique diode function and PC connection. 
+It belongs to 90's according to IC's on DMM mainboard but it is still a good multimeter with unique diode function and PC connection. 
 
 You are here because most likely you purchased this multimeter and already know that specs and functions but anyway here are some general specifications:
 
@@ -26,7 +26,7 @@ You are here because most likely you purchased this multimeter and already know 
 
 There are some videos on YouTube about this multimeter, go check them to get an idea.
 
-PC connection with RS-232 cable works fine and provides "some" galvanic isolation with two photocouplers (PC817) but i didn't want anything connected to PC ground and cable connections already messy in my workbench. 
+PC connection with RS-232 cable works fine and provides "some" galvanic isolation with two photocouplers (PC817) but i didn't want anything connected to PC ground (which can lead short circuits like oscilloscopes) and cable connections already messy in my workbench. 
 Also most of modern PC and laptop models no longer have RS-232 ports.
 
 <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/3fa4ea29-4e53-43b4-911c-784b87ff6750" width=50% height=50%>
@@ -35,11 +35,13 @@ So i decided to make it wireless...
 
 
 
-## Reverse Engineering and Story Time:
+## Reverse Engineering and Prototyping:
 
 Lets get some technical details about that RS-232 port before doing anything.
 In operation manual there is a section about how to interface multimeter serial port with PC.
-![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/588cd54e-5ed9-49eb-8d25-1fef45f2001f)
+
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/588cd54e-5ed9-49eb-8d25-1fef45f2001f" width=50% height=50%>
+
 We are interested about cable pin connection and communication Spec.
 
 * **Baud Rate: 1200 bps**
@@ -47,7 +49,7 @@ We are interested about cable pin connection and communication Spec.
 * Stop Bit: 2
 * Parity: None
 
-1200 bps baud rate is very slow on today standarts which is a problem for us because most of wireless or bluetooh serial chips are way faster than 1200 bps, most of them support 9600bps minimum. In my design route i wondered about a MCU to get serial data, read it and transmit data via wireless or bluetooth but this may cause unwanted delays on measurement, power consumption and software is not my strong suit either. That MCU idea was a dead end. https://github.com/olegv142/esp32-bt-serial/issues/4
+1200 bps baud rate is very slow on today standarts which is a problem for us because most of wireless or bluetooh serial chips are way faster than 1200 bps, most of them support 9600bps minimum. In my design route i wondered about a MCU to get serial data, read it and transmit data via wireless or bluetooth but this may cause unwanted delays on measurement, power consumption and software is not my strong suit either. That MCU idea was a dead end. [Issue](https://github.com/olegv142/esp32-bt-serial/issues/4)
 
 
 While i was browsing serial to bluetooth converters i decided to look up their main chipset to see if some of them support lower baud rates. CSR-BC417 seemed very promising and it is widely available as you might already know as HC-05.
@@ -94,13 +96,16 @@ Removed MAX232 from an old satellite reciever with it passive components, (Remem
 I even go further and dwaw a schematic in KiCAD:
 ![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/8285b1e8-a4a3-4643-85f2-4b575f56fc31)
 
-For initiating serial connection DTR must be HIGH, RTS must be LOW. If you look up [Sigrok Multimeter IC's](https://sigrok.org/wiki/Multimeter_ICs) `Metex 14-byte ASCII` section you can clearly see that statement: `The serial port settings can vary from device to device, e.g. 600/1200 baud, 7n2, RTS low, DTR high.` Protek 506 have Samsung KS57C2016 MCU. There are similiar multimeters such as Metex M3610D, RadioShack 22-168 etc. with same MCU so i believe this design can be suitable with such multimeters. But keep in mind that this schematic is valid for `PD506(MAIN) VER.02` revision, i have seen different service manuals and diffirent PCB revisions online so before connecting this module to your multimeter be advised and measure pinouts.
+For initiating serial connection DTR must be HIGH, RTS must be LOW. If you look up [Sigrok Multimeter IC's](https://sigrok.org/wiki/Multimeter_ICs) `Metex 14-byte ASCII` section you can clearly see that statement: `The serial port settings can vary from device to device, e.g. 600/1200 baud, 7n2, RTS low, DTR high.` Protek 506 have Samsung KS57C2016 MCU. There are similiar multimeters such as `Voltcraft VC506`, `Metex M3610D`, `RadioShack 22-168` etc. with same MCU so i believe this design can be suitable with such multimeters. But keep in mind that this schematic is valid for `PD506(MAIN) VER.02` revision, i have seen different service manuals and diffirent PCB revisions online so before connecting this module to your multimeter be advised and measure pinouts.
 
 I'm a person who like to modify devices but keep it original as possible while modding it so i didn't want to bypass photocouplers and make a direct connection with multimeters MCU.(Pin 48 and Pin 49 IIRC) This approach is dangerous for MCU if something went wrong on bluetooth module side. You can still find MCU even if it is an obsolete part but i think that compiled MCU software is unobtanium at this point. If you know how to make a backup of that MCU software please let me know. 
 
 Here is connection points on multimeter pcb:
 
 Yellow (RX) Cyan (TX), Black and Gray (GND), Blue (+9V), Red (+5V) 
+
+![image](https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/8e7017f7-db35-4fad-b891-dd3c6f362c35)
+
 
 ## Software:
 Original Software for PROTEK 506 can be found on this 2006 web archive links:
