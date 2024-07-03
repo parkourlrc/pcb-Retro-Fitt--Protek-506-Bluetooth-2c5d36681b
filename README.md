@@ -143,6 +143,10 @@ According to [this](https://www.ts-software-jp.net/products/tsdmmview.html) link
 **PeakTech 4380:**(ScopeView Version 1.06)
 [This](https://sigrok.org/wiki/File:PeakTech_4380_software.jpg) might work. [ScopeView Version 1.06](https://vetusware.com/download/ScopeView%201.06%201.06/?id=14461) Same `version: 2446` signature. Baud rate can be selected.
 
+ScopeView Version 1.04
+https://vetusware.com/download/ScopeView%201.04/?id=4706
+In vfd format. Maybe a disk image?
+
 ## Results:
 
 
