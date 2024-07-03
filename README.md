@@ -146,6 +146,8 @@ According to [this](https://www.ts-software-jp.net/products/tsdmmview.html) link
 ScopeView Version 1.04
 https://vetusware.com/download/ScopeView%201.04/?id=4706
 In vfd format. Maybe a disk image?
+ScopeView Version 1.08
+https://vetusware.com/download/RadioShack%20Digital%20Multimeter%20_Cat.%2022-805_%201.55/?id=14464
 
 ## Results:
 
