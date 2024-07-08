@@ -114,6 +114,9 @@ Yellow (RX) Cyan (TX), Black and Gray (GND), Blue (+9V), Red (+5V)
 
 After poorly botched prototype, i decided to design a proper PCB for it.
 
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/33a99585-341b-47d2-a520-6e9269a3f414" width=50% height=50%>
+
+
 
 ## Software:
 ### Vendor Software
