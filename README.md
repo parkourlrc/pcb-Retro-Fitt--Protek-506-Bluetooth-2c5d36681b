@@ -33,7 +33,7 @@ Also most of modern PC and laptop models no longer have RS-232 ports.
 
 So i decided to make it wireless...
 
-
+This guide can be used for many multimeters with serial port (RS-232) support.
 
 ## Reverse Engineering and Prototyping:
 
@@ -128,28 +128,46 @@ Software is good for data logging, data plotting and realtime (min 0.5 sec sampl
 
 ### 3rd Party Software
 
+Below softwares may be compaitble with PROTEK 506, however i suggest original one cause it have more functions than some of them. 
+
 **Sigrok:**
 I didn't try but sigrok software may compatible with this multimeter.
 
 **TSDmmview:**
-According to [this](https://www.ts-software-jp.net/products/tsdmmview.html) link it should be compatible?
+According to [this](https://www.ts-software-jp.net/products/tsdmmview.html) link it should be compatible. I tested it with PROTEK 506 but didn't managed to work. Multimeter connects TX and RX indicators are blinking in below program window but no data seen. 
 
 **RSMeter:**
-[This](https://sourceforge.net/projects/rsmeter/) seems a linux port of RadioShack/Metex 22-168A series multimeters.
+[This](https://sourceforge.net/projects/rsmeter/) seems a linux port of RadioShack/Metex 22-168A series multimeters. Not tested.
 
 **RadioShack 22-168 Vendor software:**(ScopeView Version 1.03)
-[This](https://archive.org/details/radio-shack-software-for-digital-multimeter) software is much likely compatible with PROTEK 506. Same `version: 2446` signature. Most likely METEX Corp released both 506 and 22-168 software for it but this software seems to have less functions than 506 original software.
+[This](https://archive.org/details/radio-shack-software-for-digital-multimeter) software is  compatible with PROTEK 506. Same `version: 2446` signature. Most likely METEX Corp released both 506 and 22-168 software for it but this software seems to have less functions than 506 original software.
 
 **PeakTech 4380:**(ScopeView Version 1.06)
-[This](https://sigrok.org/wiki/File:PeakTech_4380_software.jpg) might work. [ScopeView Version 1.06](https://vetusware.com/download/ScopeView%201.06%201.06/?id=14461) Same `version: 2446` signature. Baud rate can be selected.
+[This](https://sigrok.org/wiki/File:PeakTech_4380_software.jpg) one works. [ScopeView Version 1.06](https://vetusware.com/download/ScopeView%201.06%201.06/?id=14461) Same `version: 2446` signature. Baud rate can be selected on this version.
 
-ScopeView Version 1.04
-https://vetusware.com/download/ScopeView%201.04/?id=4706
-In vfd format. Maybe a disk image?
-ScopeView Version 1.08
-https://vetusware.com/download/RadioShack%20Digital%20Multimeter%20_Cat.%2022-805_%201.55/?id=14464
+**ScopeView Version 1.04:**
+[SV 1.04](https://vetusware.com/download/ScopeView%201.04/?id=4706)In vfd format. Maybe a disk image? I didn't bother to test.
 
-## Results:
+**ScopeView Version 1.08:**
+[Diffirent version](https://vetusware.com/download/RadioShack%20Digital%20Multimeter%20_Cat.%2022-805_%201.55/?id=14464) of same program with extended multimeter compability.
+
+## Results and Users Guide:
+
+For activating Serial mode on multimeter you should follow these steps:
+
+>1) Press the menu key on the meter several times until the "RS-232" blinks.
+>2) Press the return (enter) key on the meter to set RS232 mode. Now meter is ready to communicate with PC.
+>3) Run `DMM506.EXE`
+>4) Press COM port icon and select COM port 1,2,3 or 4 which is determined on device manager bluetooth serial port.
+>5) Meter should connected and values should be seen on program according to your meter switch.
+
+I will not go into details how to add bluetooth COM port, just google "add bluetooth com port hc-05" and add your module.
+
+### Program GUI:
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/43c1be38-ed2c-4925-a683-0c82b211b6d2" width=50% height=50%>
+
+### Plotting and List features:
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/26d09eef-cacc-4e28-9422-12f753184a6c" width=50% height=50%>
 
 
    
