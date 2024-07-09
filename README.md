@@ -76,12 +76,12 @@ First one is MB-C041 parameters cannot be configured like HC-05 so i looked afte
 
 Then you have 2 options: First one is easy, both are include small portion of risk of course:
 
-1) Use my ready to flash fimware //ADD FIRMWARE FILE// which already have correct parameters for PROTEK 506 but I don't have any responsibility if you brick your module :rage1:
+1) Use my ready to flash fimware //ADD FIRMWARE FILE NOT RELEASED YET// which already have correct parameters for PROTEK 506 but I don't have any responsibility if you brick your module :rage1:
    
 2) Use `PSTool` (Bluecore Persistent Store) to edit following firmware parameters:
    * Find `PSKEY_UART_BAUD_RATE (0x204)` in PSTool List
    * Change Value to `0x0005` hex or `5` dec.
-     ////ADD SCREENSHOT
+     ////ADD SCREENSHOT NOT ADDED YET
    * Save and remove SPI pins
 
 
@@ -116,6 +116,23 @@ After poorly botched prototype, i decided to design a proper PCB for it.
 
 <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/33a99585-341b-47d2-a520-6e9269a3f414" width=50% height=50%>
 
+There is nothing special in design different than prototype. Instead of using level shifter, MAX232 and MB-C041 combo, i used MAX3232 from Texas Instruments and HC-05. HC-06 may also compatible but never tested by me. 
+
+- R3 and D2 LED may not be populated by user to reduce power consumption however i like to see activity on connection.
+- Programming/Debug Port: TP1-CSB TP2-CLK TP3-MOSI TP4-MISO
+- Power Pin: TP5-3.3V
+- 3.3v Level Serial Monitor Port: TP7-RX TP8-TX
+- JP1-Sets PIO3 to HIGH if bridged. For AT mode but not tested yet with actual hardware.
+  
+- -J3- JUMPER
+- 1-Gray (GND)
+- 2-Blue (+9V)
+- 3-Red (+5V)
+- 4-Cyan (TX)
+- 5-Black(GND)
+- 6-Yellow (RX)
+
+- Schematic have LCSC codes for parts, except HC-06 module.
 
 
 ## Software:
@@ -175,6 +192,13 @@ I will not go into details how to add bluetooth COM port, just google "add bluet
 
 ### Plotting and List features:
 <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/26d09eef-cacc-4e28-9422-12f753184a6c" width=50% height=50%>
+
+## Cost of Module:
+
+- Components are about 0.588 USD in total but there is minimum order so 3.56 USD if minimum quantities ordered. This price doesn't include shipping.
+- HC-05 module price is about 5 USD.
+- For PCB manufacturing i paid 3.37 USD for 45 pieces.(I paneled PCB because it's very compact. About 25*25mm.) So about 0.08 USD for one piece. Shipping not included.
+- PCB is hand assembled so no price for this item :)
 
 
    
