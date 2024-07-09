@@ -4,6 +4,10 @@
 
 While i was browsing internet flea markets, stumbled upon a PROTEK 506 Multimeter which was reasonable price, purchased and repaired it. While repairing and using it i decided to design a wireless (bluetooh) interface for onboard RS232 port.
 It belongs to 90's according to IC's on DMM mainboard but it is still a good multimeter with unique diode function and PC connection. 
+As you can see my multimeter has had a very tough life before...
+
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/ce52d450-82be-4a93-a4f5-74439dfb2db6" width=50% height=50%>
+
 
 You are here because most likely you purchased this multimeter and already know that specs and functions but anyway here are some general specifications:
 
@@ -96,9 +100,14 @@ Removed MAX232 from an old satellite reciever with it passive components, (Remem
 
 <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/a9411b8b-9c41-4d56-8f63-758efb285d94" width=50% height=50%>
 
-I even go further and dwaw a schematic in KiCAD:
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/c9535317-809f-4dbb-93a7-6d0e90d612ee" width=50% height=50%>
+
+
+I even go further and draw a schematic in KiCAD:
 
 <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/8285b1e8-a4a3-4643-85f2-4b575f56fc31" width=50% height=50%>
+
+This prototype was 20*40mm so i had to relocate buzzer. 
 
 For initiating serial connection DTR must be HIGH, RTS must be LOW. If you look up [Sigrok Multimeter IC's](https://sigrok.org/wiki/Multimeter_ICs) `Metex 14-byte ASCII` section you can clearly see that statement: `The serial port settings can vary from device to device, e.g. 600/1200 baud, 7n2, RTS low, DTR high.` Protek 506 have Samsung [KS57C2016](/Docs/PROTEK_506_MCU_KS57C2016.pdf) MCU. There are similiar multimeters such as `Voltcraft VC506`, `Metex M3610D`, `RadioShack 22-168` etc. with same MCU so i believe this design can be suitable with such multimeters. But keep in mind that this schematic is valid for `PD506(MAIN) VER.02` revision, i have seen different [schematics](/Docs/PROTEK_506_DMM_SCH_R2.pdf) and diffirent PCB revisions online so before connecting this module to your multimeter be advised and measure pinouts.
 
@@ -108,7 +117,8 @@ Here is connection points on multimeter pcb:
 
 Yellow (RX) Cyan (TX), Black and Gray (GND), Blue (+9V), Red (+5V) 
 
-<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/8e7017f7-db35-4fad-b891-dd3c6f362c35" width=50% height=50%>
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/61eb0ba4-d008-4286-91ec-9cd2c9bc8d28" width=50% height=50%>
+
 
 ## Hardware Release:
 
@@ -200,5 +210,11 @@ I will not go into details how to add bluetooth COM port, just google "add bluet
 - For PCB manufacturing i paid 3.37 USD for 45 pieces.(I paneled PCB because it's very compact. About 25*25mm.) So about 0.08 USD for one piece. Shipping not included.
 - PCB is hand assembled so no price for this item :)
 
+  ## Other Mods:
+  ### Sleeve Replacement:
+
+My meter was missing terminal sleeve on mA so i designed a [replacement](/3D/Terminal_Sleeve_Replacement.stl). It can be printed with standard FDM printer without supports. Since it's quite small part i suggest %100 infill.
+
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/f662f428-0d89-4841-958c-746a94212f62" width=50% height=50%>
 
    
