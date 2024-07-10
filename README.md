@@ -56,7 +56,7 @@ We are interested about cable pin connection and communication Spec.
 1200 bps baud rate is very slow on today standarts which is a problem for us because most of wireless or bluetooh serial chips are way faster than 1200 bps, most of them support 9600bps at minimum. In my design route i wondered about a MCU to get serial data, read it and transmit data via wireless or bluetooth but this may cause unwanted delays on measurement, power consumption and software is not my strong suit either. That MCU idea was a dead end. [Issue](https://github.com/olegv142/esp32-bt-serial/issues/4)
 
 
-While i was browsing serial to bluetooth converters i decided to look up their main chipset to see if some of them support lower baud rates. [CSR-BC417](/Docs/CSR-BC417.pdf) seemed very promising and it is widely available as you might already know as HC-05.
+While i was browsing serial to bluetooth converters i decided to look up their main chipset to see if some of them support lower baud rates. [CSR-BC417](/Docs/CSR-BC417.pdf) seemed very promising and it is widely available as you might already know as HC-06.
 
 BC417 Datasheet UART Interface Settings:
 
@@ -65,7 +65,7 @@ BC417 Datasheet UART Interface Settings:
 
 Since i am a cheap b@stard i looked up my personal scrapyard to find anything usable for testing and prototype. Years ago "before GPS recievers are embedded in our phones" i used to have a Royaltek Bluetooth 2100 external bluetooh for iGO navigation for my nokia 6630. On that device scrap motherboard i found [MB-C041](/Docs/HK_MB-C041.pdf) bluetooth module and desoldered it from main PCB. Tested module on 9600 default baud with putty and it worked fine but there are two problems;
 
-First one is MB-C041 parameters cannot be configured like HC-05 so i looked after changing device firmware and found out that firmware parameters can be altered via CSR's `Blue Suite` program. Interfacing  MB-C041 with PC wasn't easy but amazingly some talanted people wrote a software library for it. [CSR-SPI-FTDI](https://github.com/lorf/csr-spi-ftdi) I will not get into details in here but there are also some videos on YouTube about this firmware topic. To briefly summarize it you have to do below steps to connect MB-C041(or BC417 based module):
+First one is MB-C041 parameters cannot be configured like HC-06 so i looked after changing device firmware and found out that firmware parameters can be altered via CSR's `Blue Suite` program. Interfacing  MB-C041 with PC wasn't easy but amazingly some talanted people wrote a software library for it. [CSR-SPI-FTDI](https://github.com/lorf/csr-spi-ftdi) I will not get into details in here but there are also some videos on YouTube about this firmware topic. To briefly summarize it you have to do below steps to connect MB-C041(or BC417 based module):
 
 * Grab a FTDI FT232R USB to UART converter chip (I used BOB-00718 from sparkfun)
 * Use above library with Zadig
@@ -89,7 +89,7 @@ Then you have 2 options: First one is easy, both are include small portion of ri
    * Save and remove SPI pins
 
 
-  The second problem is PROTEK 506 normally works on RS-232 levels which is about +/-15v but our MB-C041 (BC417) works on 3.3v logic levels which is not OK for HC-05. This issue can be solved with two ways:
+  The second problem is PROTEK 506 normally works on RS-232 levels which is about +/-15v but our MB-C041 (BC417) works on 3.3v logic levels which is not OK for HC-06. This issue can be solved with two ways:
 
   1) Use MAX232 to reduce logic levels to 5V then use a level shifter with BSS138 to convert 5V logic to 3.3V. For prototype i chosed this way.
   2) Use MAX3232 (Notice extra "3") to reduce RS-232 levels directly to 3.3V.
@@ -126,7 +126,7 @@ After poorly botched prototype, i decided to design a proper PCB for it.
 
 <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/33a99585-341b-47d2-a520-6e9269a3f414" width=50% height=50%>
 
-There is nothing special in design different than prototype. Instead of using level shifter, MAX232 and MB-C041 combo, i used MAX3232 from Texas Instruments and HC-05. HC-06 may also compatible but never tested by me. 
+There is nothing special in design different than prototype. Instead of using level shifter, MAX232 and MB-C041 combo, i used MAX3232 from Texas Instruments and HC-06. HC-05 may also compatible but never tested by me. 
 
 - R3 and D2 LED may not be populated by user to reduce power consumption however i like to see activity on connection.
 - Programming/Debug Port: TP1-CSB TP2-CLK TP3-MOSI TP4-MISO
@@ -195,7 +195,7 @@ For activating Serial mode on multimeter you should follow these steps:
 >4) Press COM port icon and select COM port 1,2,3 or 4 which is determined on device manager bluetooth serial port.
 >5) Meter should connected and values should be seen on program according to your meter switch.
 
-I will not go into details how to add bluetooth COM port, just google "add bluetooth com port hc-05" and add your module.
+I will not go into details how to add bluetooth COM port, just google "add bluetooth com port hc-06" and add your module.
 
 ### Program GUI:
 <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/assets/5271947/43c1be38-ed2c-4925-a683-0c82b211b6d2" width=50% height=50%>
@@ -206,7 +206,7 @@ I will not go into details how to add bluetooth COM port, just google "add bluet
 ## Cost of Module:
 
 - Components are about 0.588 USD in total but there is minimum order so 3.56 USD if minimum quantities ordered. This price doesn't include shipping.
-- HC-05 module price is about 5 USD.
+- HC-06 module price is about 5 USD.
 - For PCB manufacturing i paid 3.37 USD for 45 pieces.(I paneled PCB because it's very compact. About 25*25mm.) So about 0.08 USD for one piece. Shipping not included.
 - PCB is hand assembled so no price for this item :)
 
