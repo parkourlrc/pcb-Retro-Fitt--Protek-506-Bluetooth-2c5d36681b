@@ -150,6 +150,13 @@ There is nothing special in design different than prototype. Instead of using le
 
 - Schematic have LCSC codes for parts, except HC-06 module.
 
+Here is the finished and assembled PCB:
+
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/blob/main/Docs/PICS_SS/Module_R.jpg" width=50% height=50%>
+
+Installed Module:
+
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/blob/main/Docs/PICS_SS/Complete.jpg" width=50% height=50%>
 
 ## Software:
 ### Vendor Software
@@ -215,6 +222,17 @@ I will not go into details how to add bluetooth COM port, just google "add bluet
 - HC-06 module price is about 5 USD.
 - For PCB manufacturing i paid 3.37 USD for 45 pieces.(I paneled PCB because it's very compact. About 25*25mm.) So about 0.08 USD for one piece. Shipping not included.
 - PCB is hand assembled so no price for this item :)
+
+## Counterfeit/Clone Bluetooth Modules:
+
+While i was testing HC05 modules i encountered fake modules which cannot be detected by blueflash.
+
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/blob/main/Docs/PICS_SS/Counterfeit.jpg" width=50% height=50%>
+
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/blob/main/Docs/PICS_SS/Counterfeit2.jpg" width=50% height=50%>
+
+When i desoldered module from its interposer flash chip dropped. As you might see from first picture none of BGA pins are connected to anywhere, all of them connected to module ground. Chip is also fake i believe it doesn't contain any silicon. Module back sides and traces are also different. 
+
 
   ## Other Mods:
   ### Sleeve Replacement:
