@@ -91,7 +91,7 @@ Then you have 2 options: First one is easy, both are include small portion of ri
      <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/blob/main/Docs/PICS_SS/1.JPG" width=50% height=50%>
    * Save and remove SPI pins
 
-There is also way easier method to change device name and baud settings which is with AT commands with arduino if you don't have CSR-SPI-FTDI but i cannot guarantee this method.
+There is also way easier method to change device name and baud settings which is with AT commands with arduino if you don't have CSR-SPI-FTDI but i cannot guarantee this method. [There](https://droiduino-cc.medium.com/changing-arduino-bluetooth-name-if-you-are-using-hc05-module-6f184a242467) is a tutorial how to do so.
 
 <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/blob/main/Docs/PICS_SS/1200set.jpg" width=50% height=50%>
 
