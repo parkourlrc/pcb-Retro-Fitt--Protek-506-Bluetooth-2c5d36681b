@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "BLUETOOTH-SERIAL-HC-06")(type "KiCad")(uri "C:/Users/atemizsoy/Dropbox/PROTEK506/SERIAL_BLUETOOTH/BLUETOOH_PROTEK_506_SCHEMATIC/BLUETOOTH_PROTEK_506_V2/BLUETOOTH-SERIAL-HC-06.pretty")(options "")(descr ""))
+)

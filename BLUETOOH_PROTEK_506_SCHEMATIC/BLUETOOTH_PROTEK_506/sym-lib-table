@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "HC05")(type "KiCad")(uri "${KIPRJMOD}/HC05.kicad_sym")(options "")(descr ""))
+  (lib (name "HC05_V2")(type "KiCad")(uri "C:/Users/atemizsoy/Dropbox/PROTEK506/SERIAL_BLUETOOTH/BLUETOOH_PROTEK_506_SCHEMATIC/BLUETOOTH_PROTEK_506_V2/HC05_V2.kicad_sym")(options "")(descr ""))
+)
