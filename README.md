@@ -80,14 +80,20 @@ First one is MB-C041 parameters cannot be configured like HC-06 so i looked afte
 
 Then you have 2 options: First one is easy, both are include small portion of risk of course:
 
-1) Use my ready to flash fimware //ADD FIRMWARE FILE NOT RELEASED YET// which already have correct parameters for PROTEK 506 but I don't have any responsibility if you brick your module :rage1:
+1) Use my ready to flash [Firmware](/PROTEK_HC05_FW) which already have correct parameters for PROTEK 506 but I don't have any responsibility if you brick your module :rage1:
+   Just keep in mind that this firmware is for BC3 core and you have to modify and merge your 3 firmware parameters which are PSKEY_BDADDR, PSKEY_ANA_FTRIM  and PSKEY_ANA_FREQ from your original firmware with update psr.I will not get here with details. You can learn from [here](https://www.youtube.com/watch?v=y8PcNbAA6AQ) if you wish.)
    
 2) Use `PSTool` (Bluecore Persistent Store) to edit following firmware parameters:
    * Find `PSKEY_UART_BAUD_RATE (0x204)` in PSTool List
    * Change Value to `0x0005` hex or `5` dec.
-     ////ADD SCREENSHOT NOT ADDED YET
+     
+     <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/blob/main/Docs/PICS_SS/2.JPG" width=50% height=50%>
+     <img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/blob/main/Docs/PICS_SS/1.JPG" width=50% height=50%>
    * Save and remove SPI pins
 
+There is also way easier method to change device name and baud settings which is with AT commands with arduino if you don't have CSR-SPI-FTDI but i cannot guarantee this method.
+
+<img src="https://github.com/Retro-Fitt/Protek-506-Bluetooth/blob/main/Docs/PICS_SS/1200set.jpg" width=50% height=50%>
 
   The second problem is PROTEK 506 normally works on RS-232 levels which is about +/-15v but our MB-C041 (BC417) works on 3.3v logic levels which is not OK for HC-06. This issue can be solved with two ways:
 
